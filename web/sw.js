@@ -1,6 +1,6 @@
 /* Codi service worker: caches the app shell and static files for offline and PWA use. */
 
-const CACHE_NAME = 'codi-shell-v6';
+const CACHE_NAME = 'codi-shell-v7';
 const SHELL = [
   '/',
   '/manifest.webmanifest',

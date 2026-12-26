@@ -317,19 +317,6 @@ def create_app() -> FastAPI:
             headers={"Cache-Control": "no-cache", "Service-Worker-Allowed": "/"},
         )
 
-    # Temporary download route for the preview server.
-    @app.get("/download-zip")
-    async def download_zip():
-        zip_path = ROOT / "codi-project.zip"
-        if not zip_path.is_file():
-            return JSONResponse({"error": "codi-project.zip is not built yet."}, status_code=404)
-        return FileResponse(
-            zip_path,
-            media_type="application/zip",
-            filename="codi-project.zip",
-            headers={"Cache-Control": "no-store"},
-        )
-
     @app.get("/api/state")
     async def api_state() -> dict[str, Any]:
         return get_runtime().state()

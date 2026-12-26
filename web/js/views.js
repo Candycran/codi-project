@@ -430,11 +430,10 @@ export function settingsView(state) {
 
     <section class="flex flex-col gap-gutter-sm" aria-label="Data">
       <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Data</h2>
-      <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg">
         <button id="btn-clear-history" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container border border-light-error dark:border-dark-error font-label text-label-lg ${DOT}">
           <span id="clear-history-label">Clear history</span>
         </button>
-        <a href="/download-zip" download class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg ${DOT}">Download project zip</a>
       </div>
     </section>
   </main>`;
