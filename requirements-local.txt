@@ -1,0 +1,8 @@
+# Optional local speech models (free, open source, run offline)
+-r requirements.txt
+
+faster-whisper>=1.0    # local speech-to-text (OpenAI Whisper port)
+piper-tts>=1.2         # local text-to-speech (Piper voices)
+sounddevice>=0.4       # microphone capture for the server-side wake word listener
+numpy>=1.24
+openwakeword>=0.6      # optional custom wake-word model support

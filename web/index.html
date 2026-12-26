@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Codi</title>
+  <meta name="theme-color" content="#0E1415">
+  <meta name="description" content="Local voice assistant with wake word, history, reminders and desktop automation.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Codi">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/static/assets/orb.png">
+  <link rel="apple-touch-icon" href="/static/assets/icon-192.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/static/theme.js"></script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('codi-theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@400;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/codi.css">
+</head>
+<body class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <!-- Desktop shell -->
+  <div id="desktop-shell" class="h-screen w-full flex flex-col overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+
+    <!-- Top bar -->
+    <div class="w-full h-10 shrink-0 px-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between">
+      <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">Codi</span>
+      <div class="flex items-center gap-gutter-md">
+        <span id="wake-chip" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" title="Wake word status">
+          <span id="wake-dot" class="w-2 h-2 rounded-full bg-light-tertiary dark:bg-dark-tertiary"></span>
+          <span id="wake-chip-label">Wake word: ready</span>
+        </span>
+        <button id="btn-open-overlay" type="button" title="Open the floating overlay" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-primary dark:border-dark-primary font-label text-label-sm text-light-primary dark:text-dark-primary transition-transform duration-state-change active:scale-95">Overlay</button>
+        <span id="menu-clock" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">9:41 AM</span>
+      </div>
+    </div>
+
+    <!-- Workspace + side panel -->
+    <div class="flex-1 w-full flex items-stretch justify-between p-gutter-xl gap-gutter-xl min-h-0">
+
+      <div class="hidden xl:flex flex-1 items-end py-gutter-md min-w-0">
+        <span id="hint-pill" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Say "Hey Codi"</span>
+      </div>
+
+      <aside id="panel" aria-label="Codi side panel" class="codi-panel w-full xl:w-[420px] shrink-0 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col px-page-margin py-gutter-lg gap-gutter-lg overflow-hidden"></aside>
+    </div>
+  </div>
+
+  <!-- Mobile shell -->
+  <div id="mobile-shell" hidden class="codi-mobile-shell bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+    <div id="mobile-panel" aria-label="Codi" class="codi-mobile-panel w-full max-w-md mx-auto bg-light-surface dark:bg-dark-surface flex flex-col flex-1 min-h-0 px-page-margin py-gutter-lg gap-gutter-lg overflow-hidden"></div>
+  </div>
+
+  <!-- Floating overlay layer: desktop overlay on wide screens, bottom sheet on phones -->
+  <div id="overlay-root" class="hidden fixed inset-0 z-40 overflow-y-auto codi-scroll"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden-toast fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-primary/60 dark:border-dark-primary/60 font-label text-label-lg shadow-lg"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

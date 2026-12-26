@@ -1,0 +1,233 @@
+/* Codi UI styles — adapted from the Stitch HTML/CSS exports. */
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+/* Windows 11 overlay wallpaper (from codi_ai_windows_11_overlay) */
+.win-wallpaper {
+  background: radial-gradient(circle at 28% 35%, rgba(0, 194, 209, 0.2), transparent 45%),
+    radial-gradient(circle at 72% 45%, rgba(109, 254, 156, 0.18), transparent 48%),
+    linear-gradient(160deg, #e4f5f7 0%, #eef7f7 60%, #f4fbfb 100%);
+}
+.dark .win-wallpaper {
+  background: radial-gradient(circle at 28% 35%, rgba(69, 222, 237, 0.16), transparent 45%),
+    radial-gradient(circle at 72% 45%, rgba(77, 224, 130, 0.14), transparent 48%),
+    linear-gradient(160deg, #091114 0%, #0b1418 60%, #0e1415 100%);
+}
+
+/* Orb and waveform motion (from codi_ai_windows_11_overlay) */
+@keyframes orb-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+.orb-glow {
+  animation: orb-pulse 2.8s ease-in-out infinite;
+  box-shadow: 0 0 24px rgba(0, 105, 113, 0.25), 0 0 42px rgba(0, 109, 54, 0.16);
+}
+.dark .orb-glow {
+  box-shadow: 0 0 24px rgba(69, 222, 237, 0.36), 0 0 42px rgba(77, 224, 130, 0.2);
+}
+
+/* Desktop widget motion (from codi_ai_desktop_widget) */
+@keyframes codi-orb-float {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+.orb-idle {
+  animation: codi-orb-float 3.2s ease-in-out infinite;
+}
+.wf-paused .orb-idle {
+  animation-play-state: paused;
+}
+
+/* Listening view pulse ring (from codi_ai_listening_desktop) */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+.pulse-outer {
+  animation: pulse-ring 2.2s ease-out infinite;
+}
+.wf-paused .pulse-outer {
+  animation-play-state: paused;
+}
+
+/* Side panel height fills the desktop shell between the menu bar and the dock */
+.codi-panel {
+  height: calc(100vh - 144px);
+  min-height: 0;
+}
+.codi-panel > header,
+.codi-panel > footer {
+  flex-shrink: 0;
+}
+.codi-panel > main {
+  min-height: 0;
+}
+
+/* Slim scrollbars inside the side panel */
+.codi-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(133, 147, 149, 0.45) transparent;
+}
+.codi-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.codi-scroll::-webkit-scrollbar-thumb {
+  background: rgba(133, 147, 149, 0.45);
+  border-radius: 9999px;
+}
+
+/* Android overlay wallpaper (from codi_ai_android_system_overlay) */
+.android-wallpaper {
+  background: radial-gradient(circle at 20% 18%, rgba(0, 194, 209, 0.22), transparent 46%),
+    radial-gradient(circle at 82% 32%, rgba(109, 254, 156, 0.2), transparent 48%),
+    linear-gradient(180deg, #e2f4f6 0%, #eef7f8 65%, #f4fbfb 100%);
+}
+.dark .android-wallpaper {
+  background: radial-gradient(circle at 20% 18%, rgba(69, 222, 237, 0.18), transparent 46%),
+    radial-gradient(circle at 82% 32%, rgba(77, 224, 130, 0.16), transparent 48%),
+    linear-gradient(180deg, #070c0e 0%, #0b1215 65%, #0e1415 100%);
+}
+.codi-android-overlay {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+/* Mobile shell: hidden on desktop; the phone layout fills the screen under 768px. */
+.codi-mobile-shell {
+  display: none;
+}
+
+@media (max-width: 767px), (max-height: 500px) {
+  #desktop-shell {
+    display: none !important;
+  }
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .codi-mobile-shell {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .codi-mobile-panel {
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .codi-mobile-panel > header,
+  .codi-mobile-panel > footer {
+    flex-shrink: 0;
+  }
+  /* 16px inputs stop iOS Safari from zooming in when a field gets focus. */
+  .codi-mobile-panel input,
+  .codi-mobile-panel select {
+    font-size: 16px;
+  }
+  /* API key rows wrap instead of overflowing on narrow phones. */
+  #gemini-key-form > div,
+  #groq-key-form > div {
+    flex-wrap: wrap;
+  }
+  #gemini-key-input,
+  #groq-key-input {
+    flex-basis: 100%;
+  }
+  #toast {
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 360px) {
+  .codi-mobile-panel > header {
+    gap: 4px;
+  }
+  .codi-mobile-panel > header button,
+  .codi-mobile-panel > header a {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+  }
+}
+
+/* Toast */
+#toast {
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+#toast.hidden-toast {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+input[type='range'] {
+  accent-color: #00c2d1;
+}
+.dark input[type='range'] {
+  accent-color: #45deed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-glow,
+  .orb-idle,
+  .pulse-outer {
+    animation: none !important;
+  }
+}
